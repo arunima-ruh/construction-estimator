@@ -1,0 +1,21 @@
+version: 1
+name: construction-estimator
+steps:
+  - id: data-writer
+    type: skill
+    skill: data-writer
+  - id: drive-document-fetcher
+    type: skill
+    skill: drive-document-fetcher
+  - id: document-parser
+    type: skill
+    skill: document-parser
+    depends_on: [drive-document-fetcher]
+  - id: cost-calculator
+    type: skill
+    skill: cost-calculator
+    depends_on: [document-parser]
+  - id: report-sheet-writer
+    type: skill
+    skill: report-sheet-writer
+    depends_on: [cost-calculator]

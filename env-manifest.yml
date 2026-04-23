@@ -1,0 +1,30 @@
+infrastructure:
+  - key: PG_CONNECTION_STRING
+    label: Pg Connection String
+    required: true
+    secret: true
+  - key: ORG_ID
+    label: Org Id
+    required: true
+    secret: false
+  - key: AGENT_ID
+    label: Agent Id
+    required: true
+    secret: false
+connector:
+  - key: GOOGLE_SERVICE_ACCOUNT_JSON
+    label: Google Service Account Json
+    required: true
+    secret: false
+  - key: GITHUB_TOKEN
+    label: Github Token
+    required: true
+    secret: true
+  - key: GITHUB_OWNER
+    label: Github Owner
+    required: true
+    secret: false
+  - key: AGENT_REPO_NAME
+    label: Agent Repo Name
+    required: true
+    secret: false

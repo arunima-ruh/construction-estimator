@@ -1,0 +1,16 @@
+{
+  "name": "construction-estimator",
+  "enabled": false,
+  "schedule": {
+    "kind": "cron",
+    "expr": "0 0 * * *",
+    "tz": "UTC"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "now",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "Run the construction-estimator workflow",
+    "timeoutSeconds": 600
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "construction-estimator",
+  "version": "1.0.0",
+  "description": "Read PDFs and Google Docs from a Google Drive folder (identified by folder_id), extract construction material line items (item name, quantity/area, unit, unit price), calculate total cost + 10% labour in INR, and write a formatted Google Sheet report back to the same Drive folder",
+  "agent_metadata": {
+    "agent_name": "construction-estimator",
+    "agent_id": "construction-estimator",
+    "avatar": "\ud83c\udfd7\ufe0f",
+    "tone": "Precise and professional",
+    "domain": "Construction & Cost Estimation",
+    "primary_users": "Construction estimators and project managers",
+    "automation_type": "data_pipeline",
+    "schedule_description": "Manually triggered \u2014 provide a Google Drive folder ID at runtime",
+    "cron_expression": "Manual \u2014 FOLDER_ID passed as environment variable or CLI argument at runtime"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "github-action",
+    "drive-document-fetcher",
+    "document-parser",
+    "cost-calculator",
+    "report-sheet-writer"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "construction-estimator": "cron/construction-estimator.json"
+  },
+  "env": {
+    "required": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID",
+      "GOOGLE_SERVICE_ACCOUNT_JSON",
+      "GITHUB_TOKEN",
+      "GITHUB_OWNER",
+      "AGENT_REPO_NAME"
+    ]
+  }
+}

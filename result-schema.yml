@@ -1,0 +1,117 @@
+version: "1.0"
+agent_id: "construction-estimator"
+
+tables:
+  result_estimation_line_items:
+    description: "Individual material/work line items extracted from source documents, one row per item per run"
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      run_id_key:
+        type: string
+        required: true
+        max_length: 128
+        description: "Unique run identifier (folder_id + timestamp)"
+      item_name:
+        type: string
+        required: true
+        max_length: 255
+        description: "Name of the material or work item"
+      source_document:
+        type: string
+        required: true
+        max_length: 255
+        description: "Name of the source file this item was extracted from"
+      area_or_quantity:
+        type: float
+        required: false
+        description: "Area (sq ft/m2) or quantity of the item"
+      unit:
+        type: string
+        required: false
+        max_length: 50
+        description: "Unit of measurement (e.g. sqft, kg, units)"
+      unit_price_inr:
+        type: float
+        required: false
+        description: "Price per unit in INR"
+      line_total_inr:
+        type: float
+        required: false
+        description: "Computed line total: quantity x unit price (in INR)"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - run_id_key
+      - item_name
+    indexes:
+      - columns: [run_id_key, item_name]
+        name: idx_result_estimation_line_items_run_id_key_item_name
+  result_estimation_reports:
+    description: "One row per estimation run — totals, labour cost, grand total, and link to the generated Google Sheet"
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      run_id_key:
+        type: string
+        required: true
+        max_length: 128
+        description: "Unique run identifier (folder_id + timestamp)"
+      folder_id:
+        type: string
+        required: true
+        max_length: 128
+        description: "Google Drive folder ID that was processed"
+      documents_processed:
+        type: integer
+        required: true
+        description: "Number of source documents successfully read"
+      materials_total_inr:
+        type: float
+        required: true
+        description: "Sum of all line item totals before labour"
+      labour_cost_inr:
+        type: float
+        required: true
+        description: "10% labour cost applied on top of materials total"
+      grand_total_inr:
+        type: float
+        required: true
+        description: "Grand total = materials_total + labour_cost"
+      report_sheet_url:
+        type: string
+        required: false
+        max_length: 512
+        description: "URL of the generated Google Sheet saved in Drive"
+      status:
+        type: string
+        required: true
+        max_length: 32
+        description: "Run status: success, partial, or failed"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - run_id_key
+    indexes:
+      - columns: [run_id_key]
+        name: idx_result_estimation_reports_run_id_key
